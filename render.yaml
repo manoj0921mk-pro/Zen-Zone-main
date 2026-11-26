@@ -1,0 +1,13 @@
+# One-click full-stack deploy on https://render.com (Blueprint). Runs the Node back end + serves the front end.
+services:
+  - type: web
+    name: zenzone
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
